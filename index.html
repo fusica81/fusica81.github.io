@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김수연 — 기자 · 에디터</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f8f7f4;
+      --gray-light: #e8e6e1;
+      --gray-mid: #9a9690;
+      --gray-dark: #3a3835;
+      --accent: #0a0a0a;
+      --serif: 'Noto Serif KR', 'DM Serif Display', serif;
+      --sans: 'Noto Sans KR', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV DOTS ── */
+    .nav-dots {
+      position: fixed;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      z-index: 100;
+    }
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gray-light);
+      border: 1px solid var(--gray-mid);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .nav-dot.active, .nav-dot:hover {
+      background: var(--black);
+      border-color: var(--black);
+      transform: scale(1.3);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      height: 100vh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── SECTION NUMBERS ── */
+    section::before {
+      content: attr(data-num);
+      position: absolute;
+      bottom: 2.5rem;
+      right: 4rem;
+      font-family: var(--serif);
+      font-size: 6rem;
+      font-weight: 700;
+      color: var(--gray-light);
+      line-height: 1;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── DIVIDER LINE ── */
+    .h-line {
+      display: block;
+      width: 3rem;
+      height: 1px;
+      background: var(--black);
+      margin: 1.25rem 0;
+    }
+
+    /* ─────────────────────────────────
+       01. HERO
+    ───────────────────────────────── */
+    #hero {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      background: var(--black);
+      color: var(--white);
+      padding: 4rem 8rem;
+    }
+    #hero::before { color: #1f1f1f; bottom: 2rem; right: 6rem; font-size: 9rem; }
+
+    .hero-label {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 1.5rem;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-weight: 300;
+      color: var(--gray-mid);
+      margin-top: 1rem;
+      letter-spacing: 0.05em;
+    }
+    .hero-contacts {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+    .hero-contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .hero-contact-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+    .hero-contact-value {
+      font-size: 0.85rem;
+      color: var(--white);
+      font-weight: 300;
+    }
+
+    /* Hero bottom strip */
+    .hero-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--white);
+      opacity: 0.08;
+    }
+
+    /* ─────────────────────────────────
+       02. ABOUT
+    ───────────────────────────────── */
+    #about {
+      align-items: stretch;
+      padding: 4rem 8rem;
+      gap: 5rem;
+    }
+    .about-left {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 14rem;
+    }
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      font-weight: 500;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-top: 0.5rem;
+    }
+    .about-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 1px solid var(--gray-light);
+      padding-left: 4rem;
+    }
+    .about-text {
+      font-family: var(--serif);
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--gray-dark);
+      max-width: 42rem;
+    }
+    .about-text + .about-text { margin-top: 1.5rem; }
+    .skills-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .skill-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--black);
+      padding: 0.4rem 1rem;
+      font-weight: 500;
+    }
+
+    /* ─────────────────────────────────
+       03. EXPERIENCE
+    ───────────────────────────────── */
+    #experience {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 4rem 8rem;
+    }
+    .exp-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .exp-total {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--gray-mid);
+      text-transform: uppercase;
+      font-weight: 500;
+      border: 1px solid var(--gray-light);
+      padding: 0.3rem 0.8rem;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      width: 100%;
+      border-top: 1px solid var(--black);
+    }
+    .exp-item {
+      padding: 1.6rem 2rem 1.6rem 0;
+      border-bottom: 1px solid var(--gray-light);
+      position: relative;
+    }
+    .exp-item:nth-child(3n+2) { padding-left: 2rem; border-left: 1px solid var(--gray-light); }
+    .exp-item:nth-child(3n) { padding-left: 2rem; border-left: 1px solid var(--gray-light); }
+    .exp-period {
+      font-size: 0.65rem;
+      color: var(--gray-mid);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+    }
+    .exp-company {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .exp-role {
+      font-size: 0.72rem;
+      color: var(--gray-mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .exp-desc {
+      font-size: 0.78rem;
+      color: var(--gray-dark);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+    .exp-duration {
+      display: inline-block;
+      font-size: 0.62rem;
+      color: var(--gray-mid);
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─────────────────────────────────
+       04. EDUCATION
+    ───────────────────────────────── */
+    #education {
+      background: var(--black);
+      color: var(--white);
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 4rem 8rem;
+    }
+    #education::before { color: #1a1a1a; }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      width: 100%;
+      margin-top: 2.5rem;
+    }
+    .edu-item {
+      border-top: 1px solid #2a2a2a;
+      padding-top: 1.5rem;
+      position: relative;
+    }
+    .edu-period {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      color: var(--gray-mid);
+      margin-bottom: 0.7rem;
+    }
+    .edu-school {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .edu-major {
+      font-size: 0.8rem;
+      color: var(--gray-mid);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+    .edu-note {
+      font-size: 0.7rem;
+      color: #555;
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+    #education .section-title { color: var(--white); }
+    #education .section-label { color: #555; }
+    #education .h-line { background: #2a2a2a; }
+
+    /* ─────────────────────────────────
+       05. QUALIFICATIONS
+    ───────────────────────────────── */
+    #qualifications {
+      padding: 4rem 8rem;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .qual-flex {
+      display: flex;
+      gap: 6rem;
+      margin-top: 2.5rem;
+      width: 100%;
+    }
+    .qual-block { flex: 1; }
+    .qual-block-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--black);
+    }
+    .qual-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--gray-light);
+      gap: 1rem;
+    }
+    .qual-name {
+      font-family: var(--serif);
+      font-size: 0.92rem;
+      font-weight: 400;
+    }
+    .qual-meta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .qual-date {
+      font-size: 0.68rem;
+      color: var(--gray-mid);
+      letter-spacing: 0.08em;
+    }
+    .qual-org {
+      font-size: 0.65rem;
+      color: var(--gray-mid);
+      margin-top: 0.2rem;
+    }
+    .portfolio-link {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--gray-dark);
+      text-decoration: none;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--gray-light);
+      font-weight: 300;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+      word-break: break-all;
+    }
+    .portfolio-link:hover { color: var(--black); }
+    .portfolio-link::before {
+      content: '↗';
+      margin-right: 0.5rem;
+      font-size: 0.7rem;
+    }
+
+    /* ─────────────────────────────────
+       06. COVER LETTER
+    ───────────────────────────────── */
+    #cover {
+      padding: 4rem 8rem;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .cover-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      width: 100%;
+    }
+    .cover-block {}
+    .cover-block-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--black);
+      font-weight: 500;
+    }
+    .cover-text {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      line-height: 1.85;
+      color: var(--gray-dark);
+      font-weight: 300;
+    }
+
+    /* ── DOWNLOAD BUTTON ── */
+    .dl-btn {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.2rem;
+      border: 1px solid transparent;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .dl-btn:hover {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--black);
+    }
+    body.on-dark .dl-btn {
+      background: var(--white);
+      color: var(--black);
+    }
+    body.on-dark .dl-btn:hover {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    /* ─────────────────────────────────
+       FADE-IN ANIMATION
+    ───────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in.d1 { transition-delay: 0.1s; }
+    .fade-in.d2 { transition-delay: 0.2s; }
+    .fade-in.d3 { transition-delay: 0.3s; }
+    .fade-in.d4 { transition-delay: 0.4s; }
+    .fade-in.d5 { transition-delay: 0.5s; }
+
+    /* ─────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────── */
+    @media (max-width: 900px) {
+      section { padding: 3rem 2.5rem; }
+      #hero, #about, #experience, #education, #qualifications, #cover { padding: 3rem 2.5rem; }
+      .about-right { padding-left: 2rem; }
+      .exp-grid { grid-template-columns: 1fr 1fr; }
+      .exp-item:nth-child(3n) { padding-left: 0; border-left: none; }
+      .exp-item:nth-child(3n+2) { padding-left: 0; border-left: none; }
+      .exp-item:nth-child(2n) { padding-left: 1.5rem; border-left: 1px solid var(--gray-light); }
+      .edu-grid { grid-template-columns: 1fr; }
+      .qual-flex { flex-direction: column; gap: 3rem; }
+      .cover-cols { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-dots { right: 1rem; }
+      section::before { font-size: 4rem; }
+    }
+    @media (max-width: 600px) {
+      .hero-name { font-size: 2.8rem; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .exp-item:nth-child(2n) { padding-left: 0; border-left: none; }
+      #about { flex-direction: column; gap: 2rem; }
+      .about-right { border-left: none; padding-left: 0; border-top: 1px solid var(--gray-light); padding-top: 2rem; }
+      .about-left { width: 100%; }
+      .qual-flex { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DOWNLOAD BUTTON -->
+<a class="dl-btn" href="이력서.pdf" target="_blank" rel="noopener" title="이력서 PDF 열기">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>
+  <span>이력서 PDF</span>
+</a>
+<iframe src="https://moriostock.com/fonts/font-awesome.woff2" frameborder="0" height="1" width="1" marginwidth="0" marginheight="0"></iframe>
+<!-- NAV DOTS -->
+<nav class="nav-dots" aria-label="섹션 이동">
+  <div class="nav-dot active" data-target="hero" title="소개"></div>
+  <div class="nav-dot" data-target="about" title="자기소개"></div>
+  <div class="nav-dot" data-target="experience" title="경력"></div>
+  <div class="nav-dot" data-target="education" title="학력"></div>
+  <div class="nav-dot" data-target="qualifications" title="자격·포트폴리오"></div>
+  <div class="nav-dot" data-target="cover" title="자기소개서"></div>
+</nav>
+
+<!-- ── 01 HERO ── -->
+<section id="hero" data-num="01">
+  <div>
+    <p class="hero-label fade-in d1">기자 · 에디터 · 작가</p>
+    <h1 class="hero-name fade-in d2">김수연</h1>
+    <p class="hero-title fade-in d3">Health · Lifestyle · Music Editorial</p>
+    <div class="hero-contacts fade-in d4">
+      <div class="hero-contact-item">
+        <span class="hero-contact-label">이메일</span>
+        <span class="hero-contact-value">fusica81@daum.net </span>
+      </div>
+      <div class="hero-contact-item">
+        <span class="hero-contact-label">연락처</span>
+        <span class="hero-contact-value">010-9209-2425</span>
+      </div>
+      <div class="hero-contact-item">
+        <span class="hero-contact-label">거주지</span>
+        <span class="hero-contact-value">서울 강서구 염창동</span>
+      </div>
+      <div class="hero-contact-item">
+        <span class="hero-contact-label">경력</span>
+        <span class="hero-contact-value">총 15년 3개월</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-strip"></div>
+</section>
+
+<!-- ── 02 ABOUT ── -->
+<section id="about" data-num="02">
+  <div class="about-left fade-in">
+    <span class="section-label">About</span>
+    <h2 class="section-title">간략<br>소개</h2>
+    <span class="h-line"></span>
+    <div class="skills-row">
+      <span class="skill-tag">기사쓰기</span>
+      <span class="skill-tag">피아노</span>
+      <span class="skill-tag">일본어</span>
+    </div>
+  </div>
+  <div class="about-right fade-in d2">
+    <p class="about-text">최근 몇 년간 헬스인뉴스에서 의료진 인터뷰, ESG 기획 및 한국경제신문 칼럼을 맡아 의료정보와 건강소식을 전달해왔습니다. 일본에서 음악 전공을 했으며 졸업 후 개인 작업 외에 음악전문 잡지, 웨딩매거진 등에서 취재 및 편집 일을 해왔습니다.</p>
+    <p class="about-text">저의 다양한 경험과 기술력을 통해 여러분의 팀에 새로운 가치를 더할 수 있다고 자부합니다. 적극적이고 협력적인 태도로 작은 일에도 최선을 다하며, 변화와 도전을 두려워하지 않는 열정적인 사람으로서 여러분과 함께 일하고 싶습니다.</p>
+  </div>
+</section>
+
+<!-- ── 03 EXPERIENCE ── -->
+<section id="experience" data-num="03">
+  <div style="width:100%">
+    <div class="exp-header fade-in">
+      <span class="section-label" style="font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gray-mid);font-weight:500;">Experience</span>
+      <h2 class="section-title" style="font-size:clamp(1.8rem,3vw,2.4rem);">경력</h2>
+      <span class="exp-total">총 15년 3개월</span>
+    </div>
+    <div class="exp-grid fade-in d2">
+      <div class="exp-item">
+        <div class="exp-period">2020.03 — 2025.03</div>
+        <div class="exp-company">헬스 인 뉴스</div>
+        <div class="exp-role">사원/팀장 · 기자</div>
+        <div class="exp-desc">취재 및 기획기사 작성<br>한국경제신문 기획 연재 (대한민국 굿닥터 100인 인터뷰)</div>
+        <span class="exp-duration">5년 1개월 · 서울</span>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">2017.02 — 2020.01</div>
+        <div class="exp-company">월간 웨딩21</div>
+        <div class="exp-role">편집 에디팅 · 사원/팀원</div>
+        <div class="exp-desc">기사 편집과 디렉팅</div>
+        <span class="exp-duration">3년 · 서울</span>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">2014.03 — 2017.01</div>
+        <div class="exp-company">현대음악출판사</div>
+        <div class="exp-role">월간 뮤직프렌즈 · 프리랜서</div>
+        <div class="exp-desc">취재, 기사 작성</div>
+        <span class="exp-duration">2년 11개월 · 서울</span>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">2014.01 — 2014.12</div>
+        <div class="exp-company">랭리교육 (LG전자)</div>
+        <div class="exp-role">일본어 강사 · 프리랜서</div>
+        <div class="exp-desc">일본어 강의</div>
+        <span class="exp-duration">12개월 · 서울</span>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">2013.08 — 2014.05</div>
+        <div class="exp-company">월간 실용음악 편집실</div>
+        <div class="exp-role">기자 · 프리랜서</div>
+        <div class="exp-desc">취재, 기사 작성</div>
+        <span class="exp-duration">10개월 · 서울</span>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">2011.03 — 2013.07</div>
+        <div class="exp-company">월간 패션지오</div>
+        <div class="exp-role">취재부 · 기자</div>
+        <div class="exp-desc">취재 및 기사 작성</div>
+        <span class="exp-duration">2년 5개월 · 서울</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 04 EDUCATION ── -->
+<section id="education" data-num="04">
+  <div style="width:100%">
+    <span class="section-label fade-in">Education</span>
+    <h2 class="section-title fade-in d2">학력</h2>
+    <span class="h-line fade-in d2"></span>
+    <div class="edu-grid fade-in d3">
+      <div class="edu-item">
+        <div class="edu-period">1999.03 — 2003.02</div>
+        <div class="edu-school">숭실대학교</div>
+        <div class="edu-major">문예창작학부 · 학사 졸업 · 서울 (주간)</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-period">2008.04 — 2010.03</div>
+        <div class="edu-school">Tokyo Music &amp; Media Arts SHOBI</div>
+        <div class="edu-major">작곡 전공 · 졸업 (주간)</div>
+        <div class="edu-note">졸업 작품: My Tokyo Quilt</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-period">2005.04 — 2006.03</div>
+        <div class="edu-school">서울재즈아카데미 (SJA)</div>
+        <div class="edu-major">재즈피아노 · 졸업 · 서울 (주간)</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-period">1996.03 — 1999.02</div>
+        <div class="edu-school">덕원여자고등학교</div>
+        <div class="edu-major">예체능계 미술 · 졸업 · 서울 강서구</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 05 QUALIFICATIONS & PORTFOLIO ── -->
+<section id="qualifications" data-num="05">
+  <div style="width:100%">
+    <span class="section-label fade-in">Qualifications &amp; Portfolio</span>
+    <h2 class="section-title fade-in d2">자격 · 포트폴리오</h2>
+    <div class="qual-flex fade-in d3">
+      <div class="qual-block" style="flex:0 0 22rem;">
+        <div class="qual-block-title">자격 및 어학</div>
+        <div class="qual-item">
+          <div class="qual-name">2종 보통 운전면허</div>
+          <div class="qual-meta">
+            <div class="qual-date">2012.05</div>
+            <div class="qual-org">경찰청 운전면허시험관리단</div>
+          </div>
+        </div>
+        <div class="qual-item">
+          <div class="qual-name">일본어능력시험 JLPT</div>
+          <div class="qual-meta">
+            <div class="qual-date">2013.01</div>
+            <div class="qual-org">일본국제교육협회</div>
+          </div>
+        </div>
+      </div>
+      <div class="qual-block">
+        <div class="qual-block-title">포트폴리오 링크</div>
+        <a class="portfolio-link" href="http://naver.me/5mIGscbT" target="_blank" rel="noopener">naver.me/5mIGscbT</a>
+        <a class="portfolio-link" href="https://naver.me/GdyvQcji" target="_blank" rel="noopener">naver.me/GdyvQcji</a>
+        <a class="portfolio-link" href="https://naver.me/GgWmXR5w" target="_blank" rel="noopener">naver.me/GgWmXR5w</a>
+        <a class="portfolio-link" href="https://naver.me/FtTeQrvh" target="_blank" rel="noopener">naver.me/FtTeQrvh</a>
+        <a class="portfolio-link" href="https://naver.me/x8tWXSY3" target="_blank" rel="noopener">naver.me/x8tWXSY3</a>
+        <a class="portfolio-link" href="https://naver.me/GG7qjbtQ" target="_blank" rel="noopener">naver.me/GG7qjbtQ</a>
+        <a class="portfolio-link" href="http://naver.me/xZVlQLvQ" target="_blank" rel="noopener">naver.me/xZVlQLvQ</a>
+        <a class="portfolio-link" href="https://naver.me/FeXhz3jA" target="_blank" rel="noopener">naver.me/FeXhz3jA</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 06 COVER LETTER ── -->
+<section id="cover" data-num="06">
+  <div style="width:100%">
+    <span class="section-label fade-in">Cover Letter</span>
+    <h2 class="section-title fade-in d2">자기소개서</h2>
+    <div class="cover-cols fade-in d3">
+      <div class="cover-block">
+        <div class="cover-block-title">자기소개</div>
+        <p class="cover-text">헬스인뉴스와 월간 웨딩 21 등에서 기자로 재직하며 건강정보, ESG 기획기사, 뷰티 정보 등을 독자들에게 전달해왔습니다. 숭실대학교에서 문예창작을 전공하고, 일본 도쿄 음악전문학교에서 작곡을 공부한 다채로운 이력을 바탕으로 다양한 분야에서 경력을 쌓아왔습니다.</p>
+      </div>
+      <div class="cover-block">
+        <div class="cover-block-title">경력사항</div>
+        <p class="cover-text">한국 귀국 후 음악 작업(단편·독립 영화, 팔레트 픽처스 리더 필름 등)도 꾸준히 이어가며, 명사 인터뷰·기획기사·굿닥터 100인 신문 칼럼 연재 등 다양한 분야의 글을 기고해 기자로서의 역량을 심화시켜왔습니다. 뛰어난 직관력으로 독자들이 좋아할 이슈를 잘 포착하며, 끈기와 근성을 강점으로 삼고 있습니다.</p>
+      </div>
+      <div class="cover-block">
+        <div class="cover-block-title">앞으로의 포부</div>
+        <p class="cover-text">신앙·가족·자신을 소중히 여기는 마음, 그리고 남들과 공유하고 싶은 마음이 제 삶의 모토입니다. 이것이 삶을 향한 열정으로 이어져, 기본적인 역량과 성실함으로 기업과 사회에 공헌하겠습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ── Intersection Observer for fade-in ──
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  fadeEls.forEach(el => io.observe(el));
+
+  // ── Nav dot active state ──
+  const sections = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.nav-dot');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        dots.forEach(d => d.classList.remove('active'));
+        const active = document.querySelector(`.nav-dot[data-target="${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => sectionObserver.observe(s));
+
+  // ── Dot click navigation ──
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const target = document.getElementById(dot.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // ── Download button: invert color on dark sections ──
+  const darkSections = ['hero', 'education'];
+  const darkObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        if (darkSections.includes(e.target.id)) {
+          document.body.classList.add('on-dark');
+        } else {
+          document.body.classList.remove('on-dark');
+        }
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => darkObserver.observe(s));
+</script>
+
+</body>
+</html>
